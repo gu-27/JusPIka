@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jus Pika — Hawaiian Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean: #0f2040;
+      --deep: #081525;
+      --mid: #183060;
+      --sky: #2a4a8a;
+      --silver: #ccd8e6;
+      --silver-soft: #e0e8f0;
+      --silver-pale: #f2f5f8;
+      --mist: #8fa8c0;
+      --gold: #b8965a;
+      --gold-light: #d4b070;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--deep);
+      color: var(--silver);
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 1.4rem 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(8, 21, 37, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(204, 216, 230, 0.06);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+
+    .nav-flower {
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--silver-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--mist);
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--silver-soft); }
+
+    .nav-cta {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--gold) !important;
+      border: 1px solid rgba(184, 150, 90, 0.4);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      transition: all 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: rgba(184, 150, 90, 0.12) !important;
+      border-color: var(--gold) !important;
+    }
+
+    /* ── HERO — Full screen with layered backgrounds ── */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem;
+      overflow: hidden;
+    }
+
+    /* Starfield */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 65% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 80% 60%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 40% 75%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 30%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 85%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 25% 50%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 70% 45%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 95% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        linear-gradient(180deg, var(--deep) 0%, var(--ocean) 60%, #122040 100%);
+      pointer-events: none;
+    }
+
+    /* Ocean horizon glow */
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(0deg, rgba(15, 32, 64, 0.95) 0%, rgba(42, 74, 138, 0.15) 60%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-flowers {
+      font-size: 1.5rem;
+      letter-spacing: 0.5rem;
+      margin-bottom: 1.5rem;
+      opacity: 0.7;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.25em;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(4.5rem, 12vw, 10rem);
+      color: var(--silver-pale);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--silver-soft);
+      font-weight: 300;
+    }
+
+    .hero-rule {
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(180deg, transparent, rgba(204, 216, 230, 0.4), transparent);
+      margin: 2rem auto;
+    }
+
+    .hero-description {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: var(--mist);
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.9;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-warm {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      padding: 0.85rem 2.4rem;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--deep);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(184, 150, 90, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--silver-soft);
+      border: 1px solid rgba(204, 216, 230, 0.25);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(204, 216, 230, 0.06);
+      border-color: rgba(204, 216, 230, 0.5);
+    }
+
+    /* Wave SVG at bottom of hero */
+    .wave-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 1;
+      line-height: 0;
+    }
+
+    /* ── SECTION BASE ── */
+    .full-section {
+      padding: 7rem 2rem;
+      position: relative;
+    }
+
+    .full-section.alt { background: var(--ocean); }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+    }
+
+    .serif-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--silver-pale);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+
+    .serif-title em {
+      font-style: italic;
+      color: var(--silver-soft);
+    }
+
+    /* ── ABOUT ── */
+    .about-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-text-col p {
+      color: var(--mist);
+      margin-bottom: 1.3rem;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .about-text-col p strong {
+      color: var(--silver-soft);
+      font-weight: 400;
+    }
+
+    .pull-quote {
+      margin: 2.5rem 0;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--gold);
+    }
+
+    .pull-quote blockquote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 300;
+      color: var(--silver-soft);
+      line-height: 1.6;
+    }
+
+    .about-photo-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .photo-main {
+      width: 100%;
+      aspect-ratio: 2/3;
+      background: linear-gradient(160deg, var(--mid) 0%, var(--sky) 100%);
+      border-radius: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(204, 216, 230, 0.2);
+      font-weight: 400;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-main::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at bottom left, rgba(184, 150, 90, 0.08) 0%, transparent 55%);
+    }
+
+    .photo-caption {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--mist);
+      text-align: center;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── MUSIC ── */
+    .music-section {
+      background: var(--deep);
+      padding: 7rem 2rem;
+    }
+
+    .music-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .music-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+    }
+
+    .music-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(204, 216, 230, 0.07);
+      padding: 3rem;
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .music-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      transition: width 0.4s;
+    }
+
+    .music-card:hover { background: rgba(255, 255, 255, 0.04); }
+    .music-card:hover::before { width: 100%; }
+
+    .card-symbol {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--silver-pale);
+      margin-bottom: 0.8rem;
+    }
+
+    .card-body {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--mist);
+      line-height: 1.8;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 1.2rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-section {
+      background: var(--ocean);
+      padding: 7rem 2rem;
+    }
+
+    .gallery-intro {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    .gallery-intro p {
+      color: var(--mist);
+      font-weight: 300;
+      font-size: 1.05rem;
+    }
+
+    .gallery-flow {
+      display: grid;
+      grid-template-columns: 5fr 3fr 4fr;
+      gap: 1rem;
+    }
+
+    .gflow-col { display: flex; flex-direction: column; gap: 1rem; }
+
+    .gflow-item {
+      background: linear-gradient(135deg, var(--deep), var(--mid));
+      border: 1px solid rgba(204, 216, 230, 0.07);
+      border-radius: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(204, 216, 230, 0.15);
+      font-weight: 400;
+      transition: border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gflow-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(184, 150, 90, 0.04) 0%, transparent 70%);
+    }
+
+    .gflow-item:hover { border-color: rgba(184, 150, 90, 0.25); }
+
+    .gflow-item.h1 { aspect-ratio: 3/2; }
+    .gflow-item.h2 { aspect-ratio: 1/1; }
+    .gflow-item.h3 { flex: 1; min-height: 150px; }
+    .gflow-item.h4 { aspect-ratio: 4/5; }
+    .gflow-item.h5 { aspect-ratio: 16/9; }
+    .gflow-item.h6 { aspect-ratio: 1/1; }
+
+    /* ── BOOKING ── */
+    .booking-section {
+      background: var(--deep);
+      padding: 7rem 2rem;
+    }
+
+    .booking-intro {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 4rem;
+    }
+
+    .booking-intro p {
+      color: var(--mist);
+      font-size: 1.05rem;
+      font-weight: 300;
+    }
+
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .event-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: rgba(204, 216, 230, 0.06);
+      border: 1px solid rgba(204, 216, 230, 0.06);
+      margin-bottom: 2.5rem;
+    }
+
+    .event-item {
+      background: var(--deep);
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--silver);
+      transition: background 0.2s;
+    }
+
+    .event-item:hover {
+      background: rgba(184, 150, 90, 0.04);
+      color: var(--silver-soft);
+    }
+
+    .event-item-icon { opacity: 0.6; }
+    .event-item-arrow { color: var(--gold); opacity: 0.5; font-size: 0.8rem; }
+
+    .booking-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--mist);
+      line-height: 1.7;
+    }
+
+    /* Form */
+    .form-shell {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(204, 216, 230, 0.08);
+      border-radius: 1px;
+      padding: 3rem;
+    }
+
+    .form-shell-head {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--silver-pale);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-shell-sub {
+      font-size: 0.85rem;
+      color: var(--mist);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(204, 216, 230, 0.07);
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+      margin-bottom: 0.45rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(204, 216, 230, 0.1);
+      border-radius: 1px;
+      padding: 0.8rem 1rem;
+      color: var(--silver-soft);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.25s;
+      -webkit-appearance: none;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: rgba(184, 150, 90, 0.5);
+      background: rgba(184, 150, 90, 0.03);
+    }
+
+    .field select option { background: var(--ocean); }
+
+    .field textarea { min-height: 110px; resize: vertical; }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .submit {
+      width: 100%;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--deep);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(184, 150, 90, 0.3);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid rgba(204, 216, 230, 0.06);
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .footer-brand {
+      text-decoration: none;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--silver-soft);
+    }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      color: var(--mist);
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      margin-top: 0.2rem;
+    }
+
+    .footer-center {
+      text-align: center;
+    }
+
+    .footer-flowers {
+      font-size: 1.3rem;
+      letter-spacing: 0.4rem;
+      opacity: 0.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(204, 216, 230, 0.3);
+      letter-spacing: 0.06em;
+    }
+
+    .footer-right {
+      text-align: right;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: flex-end;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1px solid rgba(204, 216, 230, 0.15);
+      border-radius: 50%;
+      font-size: 0.65rem;
+      letter-spacing: 0;
+      color: var(--mist);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .footer-socials a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-contact {
+      font-size: 0.78rem;
+      color: var(--mist);
+      font-weight: 300;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .full-section { padding: 5rem 1.5rem; }
+      .music-section, .gallery-section, .booking-section { padding: 5rem 1.5rem; }
+      .about-two-col { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-photo-col { display: none; }
+      .music-cards { grid-template-columns: 1fr; }
+      .gallery-flow { grid-template-columns: 1fr 1fr; }
+      .gflow-col:last-child { display: none; }
+      .booking-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-socials { justify-content: center; }
+      .footer-right { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-brand">
+      <span class="nav-flower">🌺</span>
+      <span class="nav-name">Jus Pika</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-flowers">🌺 🌊 🌺</div>
+      <p class="hero-subtitle">Hawaiian Music &amp; Island Soul</p>
+      <h1 class="hero-name">Jus <em>Pika</em></h1>
+      <div class="hero-rule"></div>
+      <p class="hero-description">Authentic Hawaiian music for every occasion — from intimate gatherings to grand celebrations. The aloha spirit, live and in person.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-warm btn-gold">Book an Event</a>
+        <a href="#about" class="btn-warm btn-ghost">Discover the Music</a>
+      </div>
+    </div>
+    <div class="wave-bottom">
+      <svg viewBox="0 0 1440 90" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;display:block;">
+        <path d="M0 45 C180 90 360 0 540 45 C720 90 900 0 1080 45 C1260 90 1440 20 1440 45 L1440 90 L0 90 Z" fill="#081525"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="full-section" id="about">
+    <div class="container">
+      <div class="about-two-col">
+        <div class="about-text-col">
+          <p class="eyebrow">The Artist</p>
+          <h2 class="serif-title">Music From the <em>Heart</em> of the Islands</h2>
+          <p>Jus Pika's music is a bridge between worlds — between the ancient traditions of the Hawaiian people and the living, breathing culture of today. His performances carry the warmth and openness that define <strong>aloha in its truest sense</strong>.</p>
+          <div class="pull-quote">
+            <blockquote>"Every song is a story, and every performance is an invitation to step into that story together."</blockquote>
+          </div>
+          <p>Drawing on the full breadth of Hawaiian musical tradition — from the meditative depth of <strong>slack-key guitar</strong> to the joyful rhythms of ukulele, from ancient chant to contemporary island sounds — Jus Pika brings something real and rare to every stage.</p>
+          <p>Available for weddings, private celebrations, corporate events, lu'aus, and more. Wherever you need the sound of the islands, Jus Pika brings it home.</p>
+          <div style="margin-top: 2.5rem;">
+            <a href="#booking" class="btn-warm btn-gold">Book an Event</a>
+          </div>
+        </div>
+        <div class="about-photo-col">
+          <div class="photo-main">Photo Coming Soon</div>
+          <p class="photo-caption">Jus Pika — Live in Performance</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIC -->
+  <section class="music-section" id="music">
+    <div class="container">
+      <div class="music-header">
+        <p class="eyebrow">Repertoire</p>
+        <h2 class="serif-title">The <em>Sound</em> of Hawai'i</h2>
+        <p style="color:var(--mist); font-weight:300; max-width:500px; margin:0 auto; font-size:1rem; line-height:1.8;">From ancient tradition to contemporary island style, every set is tailored to the moment and the audience.</p>
+      </div>
+      <div class="music-cards">
+        <div class="music-card">
+          <span class="card-symbol">🎸</span>
+          <h3 class="card-title">Slack-Key Guitar</h3>
+          <p class="card-body">Ki ho'alu — the soul of Hawaiian guitar. Open tunings and fingerpicking create a sound as deep and steady as the ocean itself. Perfect for intimate, atmospheric settings.</p>
+          <span class="card-tag">Instrumental · Atmospheric</span>
+        </div>
+        <div class="music-card">
+          <span class="card-symbol">🌸</span>
+          <h3 class="card-title">Traditional Hawaiian</h3>
+          <p class="card-body">Classic mele, oli, and hula-era standards that connect listeners to the rich cultural heritage of the islands. Music as living history.</p>
+          <span class="card-tag">Cultural · Historical</span>
+        </div>
+        <div class="music-card">
+          <span class="card-symbol">🎵</span>
+          <h3 class="card-title">Contemporary Island</h3>
+          <p class="card-body">Modern Hawaiian sounds blending island roots with pop and world influences. Familiar yet fresh, these songs bring the spirit of today's Hawai'i to any stage.</p>
+          <span class="card-tag">Modern · Accessible</span>
+        </div>
+        <div class="music-card">
+          <span class="card-symbol">🎶</span>
+          <h3 class="card-title">Ukulele</h3>
+          <p class="card-body">The beloved voice of Hawaiian music — whether as gentle background ambiance or lively, audience-involving performance. Joyful, warm, and always welcome.</p>
+          <span class="card-tag">Versatile · Celebratory</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="gallery-intro">
+        <p class="eyebrow">Gallery</p>
+        <h2 class="serif-title">Moments from <em>the Stage</em></h2>
+        <p>Photos and memories from performances — coming soon as the journey unfolds.</p>
+      </div>
+      <div class="gallery-flow">
+        <div class="gflow-col">
+          <div class="gflow-item h1">Live Performance</div>
+          <div class="gflow-item h3">Venue</div>
+        </div>
+        <div class="gflow-col">
+          <div class="gflow-item h2">Portrait</div>
+          <div class="gflow-item h3">Event</div>
+        </div>
+        <div class="gflow-col">
+          <div class="gflow-item h5">Candid</div>
+          <div class="gflow-item h6">Studio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="booking-section" id="booking">
+    <div class="container">
+      <div class="booking-intro">
+        <p class="eyebrow">Book Jus Pika</p>
+        <h2 class="serif-title">Bring <em>Aloha</em> to Your Event</h2>
+        <p>Ready to bring the sound of the islands to your celebration? Every inquiry is welcome — reach out and let's create something special together.</p>
+      </div>
+      <div class="booking-layout">
+        <div>
+          <div class="event-list">
+            <div class="event-item">
+              <span>💍 &nbsp; Weddings &amp; Receptions</span>
+              <span class="event-item-arrow">›</span>
+            </div>
+            <div class="event-item">
+              <span>🏢 &nbsp; Corporate Events</span>
+              <span class="event-item-arrow">›</span>
+            </div>
+            <div class="event-item">
+              <span>🌺 &nbsp; Lu'aus &amp; Themed Parties</span>
+              <span class="event-item-arrow">›</span>
+            </div>
+            <div class="event-item">
+              <span>🎤 &nbsp; Festivals &amp; Public Shows</span>
+              <span class="event-item-arrow">›</span>
+            </div>
+            <div class="event-item">
+              <span>🥂 &nbsp; Private Gatherings</span>
+              <span class="event-item-arrow">›</span>
+            </div>
+          </div>
+          <p class="booking-note">"Music sets the mood for every memory made. Let's make sure yours is unforgettable."</p>
+        </div>
+        <div class="form-shell">
+          <h3 class="form-shell-head">Send an Inquiry</h3>
+          <p class="form-shell-sub">Fill out the form and I'll be in touch soon — mahalo!</p>
+          <form>
+            <div class="field-row">
+              <div class="field">
+                <label>First Name</label>
+                <input type="text" placeholder="Kai" />
+              </div>
+              <div class="field">
+                <label>Last Name</label>
+                <input type="text" placeholder="Nakoa" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label>Phone (Optional)</label>
+              <input type="tel" placeholder="(555) 000-0000" />
+            </div>
+            <div class="field">
+              <label>Event Type</label>
+              <select>
+                <option value="" disabled selected>Select event type…</option>
+                <option>Wedding / Reception</option>
+                <option>Corporate Event</option>
+                <option>Private Party</option>
+                <option>Lu'au / Themed Event</option>
+                <option>Festival / Public Show</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Event Date</label>
+                <input type="date" />
+              </div>
+              <div class="field">
+                <label>City / Location</label>
+                <input type="text" placeholder="Spokane, WA" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Tell Me About Your Event</label>
+              <textarea placeholder="Share your vision — venue, vibe, guest count, anything that helps me bring the right energy…"></textarea>
+            </div>
+            <button type="submit" class="submit">Send Inquiry — Mahalo!</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a href="#home" class="footer-brand">
+        <div class="footer-name">Jus Pika</div>
+        <div class="footer-tagline">Hawaiian Music &amp; Aloha Spirit</div>
+      </a>
+      <div class="footer-center">
+        <div class="footer-flowers">🌺 🌊 🌺</div>
+        <p class="footer-copy">© 2026 Jus Pika &nbsp;·&nbsp; All rights reserved</p>
+      </div>
+      <div class="footer-right">
+        <div class="footer-socials">
+          <a href="#">IG</a>
+          <a href="#">FB</a>
+          <a href="#">YT</a>
+        </div>
+        <div class="footer-contact">Book inquiries welcome</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
